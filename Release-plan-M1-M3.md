@@ -4,54 +4,58 @@ generics including (co|contra)variance, validation of definite
 assignment/initialization and definite return.
 
 ### Declarations:
-* classes **[done]**
-* interfaces (except concrete members) **[done]**
-* methods with blocks (no higher-order methods) **[done]**
-* simple attributes + locals with specifiers **[done]**
-* attribute getters/setters with blocks **[done]**
-* inheritance ("satisfies" and "extends") **[done]**
-* "abstract" classes **[done]**
-* "formal" members **[done]**
-* method / attribute refinement ("default", "actual") **[done]**
-* type inference with "local" [done]
-* anonymous classes ("object" declaration)
+* classes **[done|done]**
+* interfaces (except concrete members) **[done|done]**
+* methods with blocks (no higher-order methods) **[done|done]**
+* simple attributes + locals with specifiers **[done|done]**
+* attribute getters/setters with blocks **[done|done]**
+* anonymous classes ("object" declaration) [**done**|todo]
+* type inference with "local" [**done**|todo]
+* inheritance ("satisfies" and "extends") **[done|done]**
+* "abstract" classes [partly|**done**]
+* "formal" members [partly|**done**]
+* method / attribute refinement ("default", "actual") [partly|**done**]
 
 ### Statements:
-* expression statements
-* specification statements
-* all control structures except "try/catch/finally" and "switch/case"
-* all control directives except "retry"
-* "if (exists ... )"
-* "if (is ...)"
+* expression statements [**done**|?]
+* specification statements [**done**|?]
+* all control structures except "try/catch/finally" and "switch/case" [**done**|?]
+* "if (exists ... )" [**done**|todo]
+* "if (nonempty ... )" [**done**|todo]
+* "if (is ...)" [**done**|todo]
 
 ### Generics:
-* generic types
-* generic methods
-* covariance / contravariance ("in"/"out")
-* upper bounds
+* generic types [**done**|todo]
+* generic methods [**done**|todo]
+* covariance / contravariance ("in"/"out") [**done**|todo]
+* upper bounds [**done**|todo]
+* type argument inference [partly|todo]
 
 ### Expressions:
-* literals (except single-quoted strings) **[done]**
-* string templates (interpolation)
-* self references ("this", "super") **[done]**
-* attribute evaluation/assignment **[done]**
-* method invocation (except callable arguments) **[done]**
-* instantiation
-* sequence instantiation "{ x, z, y}"
-* operators (most of them)
-* parenthesized expressions
-* outer instance references ("outer")
+* literals (except single-quoted strings) **[done|done]**
+* string templates (interpolation) [**done**|todo]
+* self references ("this", "super") **[done|done]**
+* attribute evaluation/assignment **[done|done]**
+* operators (most of them) [**done**|todo]
+* parenthesized expressions [**done**|?]
+* method invocation (except callable arguments) **[done|done]**
+* instantiation [**done**|todo]
+* sequence instantiation "{ x, z, y}" [**done**|todo]
+* positional argument lists [done|?] [**done**|todo]
+* named argument lists ?? [**done**|todo]
 
 ### Misc:
-* union types "A|B"
-* type name abbreviations "T[]" and "T?" [done]
-* imports
+* union types "A|B" [**done**|todo]
+* type name abbreviations "T[]" and "T?" [**done**|todo]
+* imports [**done**|todo]
+* initialization/declaration section rules [partly|todo]
+* definite assignment/initialization rules [**done**|?]
+* definite return rules [**done**|?]
+* methods/attributes with named arguments [**done**|todo]
+* "shared" members + visibility rules [**done**|?]
+* erasure of Void/Object/Nothing/Equality/IdentifiableObject [todo|todo]
+* optimization of locals in class initializer **[done|done]**
 * sequenced (varargs) parameters ??
-* initialization/declaration section rules [done]
-* definite assignment/initialization rules [done]
-* definite return rules [done]
-* methods/attributes with named arguments [done]
-* "shared" members + visibility rules ??
 
 ### Types:
 * "Boolean"
@@ -73,12 +77,10 @@ and exceptions.
 
 ### Generics:
 * sequenced type parameters
-* type argument inference
 * enumerated bounds ??
 
 ### Statements:
 * "try/catch/finally"
-* "retry"
 * "switch/case"
 
 ### Expressions:
@@ -87,6 +89,7 @@ and exceptions.
 ### Misc:
 * defaulted parameters ??
 * exhaustive case lists
+* optimization of primitives with auto(un)boxing
 
 ### Types:
 * most of "ceylon.language" (no metamodel)
@@ -109,6 +112,7 @@ metamodel, interception.
 * "if (satisfies ...)"
 
 ### Expressions:
+* outer instance references ("outer")
 * inline callable arguments ??
 * metamodel references
 

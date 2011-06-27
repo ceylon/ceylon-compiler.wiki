@@ -19,7 +19,7 @@ assignment/initialization and definite return.
 ### Statements:
 * expression statements [**done**|?]
 * specification statements [**done**|?]
-* all control structures except "try/catch/finally" and "switch/case" [**done**|?]
+* control structures except "try/catch/finally" and "switch/case" [**done**|?]
 * "if (exists ... )" [**done**|todo]
 * "if (nonempty ... )" [**done**|todo]
 * "if (is ...)" [**done**|todo]
@@ -41,7 +41,7 @@ assignment/initialization and definite return.
 * method invocation (except callable arguments) **[done|done]**
 * instantiation [**done**|todo]
 * sequence instantiation "{ x, z, y}" [**done**|todo]
-* positional argument lists [done|?] [**done**|todo]
+* positional argument lists [**done**|todo]
 * named argument lists ?? [**done**|todo]
 
 ### Misc:

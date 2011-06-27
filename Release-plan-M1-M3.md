@@ -9,10 +9,10 @@ assignment/initialization and definite return.
 * methods with blocks (no higher-order methods) **[done]**
 * simple attributes + locals with specifiers **[done]**
 * attribute getters/setters with blocks **[done]**
-* inheritance ("satisfies" and "extends")
+* inheritance ("satisfies" and "extends") **[done]**
 * "abstract" classes **[done]**
-* "formal" members
-* method / attribute refinement ("default", "actual")
+* "formal" members **[done]**
+* method / attribute refinement ("default", "actual") **[done]**
 * type inference with "local" [done]
 * anonymous classes ("object" declaration)
 

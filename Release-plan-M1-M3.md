@@ -20,9 +20,9 @@ assignment/initialization and definite return.
 * expression statements [**done**|?]
 * specification statements [**done**|?]
 * control structures except "try/catch/finally" and "switch/case" [**done**|?]
-* "if (exists ... )" [**done**|todo]
+* "if (exists ... )" **[done|done]**
 * "if (nonempty ... )" [**done**|todo]
-* "if (is ...)" [**done**|todo]
+* "if (is ...)" **[done|done]**
 
 ### Generics:
 * generic types [**done**|todo]

@@ -41,7 +41,7 @@ assignment/initialization and definite return.
 * method invocation (except callable arguments) **[done|done]**
 * instantiation [**done**|todo]
 * sequence instantiation "{ x, z, y}" [**done**|todo]
-* positional argument lists [**done**|todo]
+* positional argument lists **[done|done]**
 * named argument lists ?? [**done**|todo]
 
 ### Misc:

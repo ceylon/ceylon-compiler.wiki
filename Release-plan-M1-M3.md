@@ -39,7 +39,7 @@ assignment/initialization and definite return.
 * operators (most of them) [**done**|todo]
 * parenthesized expressions [**done**|?]
 * method invocation (except callable arguments) **[done|done]**
-* instantiation [**done**|todo]
+* instantiation **[done|done]**
 * sequence instantiation "{ x, z, y}" **[done|done]**
 * positional argument lists **[done|done]**
 * named argument lists ?? [**done**|todo]

@@ -10,7 +10,7 @@ assignment/initialization and definite return.
 * simple attributes + locals with specifiers **[done|done]**
 * attribute getters/setters with blocks **[done|done]**
 * anonymous classes ("object" declaration) [**done**|todo]
-* type inference with "local" [**done**|todo]
+* type inference with "value" and "function" **[done|done]**
 * inheritance ("satisfies" and "extends") **[done|done]**
 * "abstract" classes [partly|**done**]
 * "formal" members [partly|**done**]

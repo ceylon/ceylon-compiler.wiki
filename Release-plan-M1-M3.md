@@ -15,6 +15,7 @@ assignment/initialization and definite return.
 * "abstract" classes [partly|**done**]
 * "formal" members [partly|**done**]
 * method / attribute refinement ("default", "actual") [partly|**done**]
+* class and interface aliases [**done**|small bug]
 
 ### Statements:
 * expression statements [**done**|?]
@@ -101,7 +102,6 @@ metamodel, interception.
 ### Declarations:
 * annotations
 * nested and member classes
-* class and interface aliases
 
 ### Generics:
 * reified generics

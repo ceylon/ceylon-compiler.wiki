@@ -16,6 +16,7 @@ assignment/initialization and definite return.
 * "formal" members [partly|**done**]
 * method / attribute refinement ("default", "actual") [partly|**done**]
 * class and interface aliases [**done**|small bug]
+* nested methods (closures)
 
 ### Statements:
 * expression statements [**done**|?]
@@ -72,7 +73,6 @@ and exceptions.
 * concrete interface members
 * higher-order methods
 * methods with specifiers
-* nested methods (closures)
 * cases ("of" clause)
 * introductions ("adapts" clause) ??
 

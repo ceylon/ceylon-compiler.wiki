@@ -28,9 +28,9 @@ assignment/initialization and definite return.
 * "if (is ...)" **[done|done]**
 
 ### Generics:
-* generic types [**done**|todo]
+* generic types **[done|done]**
 * generic methods [**done**|todo]
-* covariance / contravariance ("in"/"out") [**done**|todo]
+* covariance / contravariance ("in"/"out") **[done|done]**
 * upper bounds [**done**|todo]
 * type argument inference [partly|todo]
 

@@ -20,9 +20,9 @@ assignment/initialization and definite return.
 * nested getters/setters ?? [**done**|todo]
 
 ### Statements:
-* expression statements [**done**|?]
-* specification statements [**done**|?]
-* control structures except "try/catch/finally" and "switch/case" [**done**|?]
+* expression statements **[done|done]**
+* specification statements **[done|done]**
+* control structures except "try/catch/finally" and "switch/case" **[done|done]**
 * "if (exists ... )" **[done|done]**
 * "if (nonempty ... )" **[done|done]**
 * "if (is ...)" **[done|done]**

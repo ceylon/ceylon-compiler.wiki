@@ -22,7 +22,7 @@ This task will also imply adding the proper model annotations to the compiler ge
 Note: good candidate for new contributors
 
 - Logical operators (and assignment of) (Ben is working on that at the moment)
-- Bitwise operators (and assignment of)
+- Bitwise operators (and assignment of) (Actually we could live without these in M1)
 
 We also need to make sure that the others are all tested and implemented.
 

@@ -56,7 +56,7 @@ assignment/initialization and definite return.
 * definite return rules [**done**|?]
 * methods/attributes with named arguments [**done**|todo]
 * "shared" members + visibility rules [**done**|?]
-* erasure of Void/Object/Nothing/Equality/IdentifiableObject [todo|**done**]
+* erasure of Void/Object/Nothing/Equality/IdentifiableObject **[done|done]**
 * optimization of locals in class initializer **[done|done]**
 * sequenced (varargs) parameters ??
 

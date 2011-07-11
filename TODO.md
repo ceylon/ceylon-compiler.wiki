@@ -77,7 +77,7 @@ There are several ways we can do this. The easiest being that each interface "A"
 
 This should work if in the body of the interface method we replace any unqualified (or "this" qualified) call to interface method/attributes "foo" into "that.foo".
 
-Note: can we do "super" qualified calls in concrete interface methods? If yes then we need more thinking. Answer: no, there is no "super" in an interface.
+Note: we can't do "super" qualified calls in concrete interface methods so this method should just work.
 
 Note: there are more optimal implementations possible with Java 7 invokedynamic but not sure we need to investigate those at this point since this would work.
 

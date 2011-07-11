@@ -19,16 +19,22 @@ This task will also imply adding the proper model annotations to the compiler ge
 
 ## Missing operators
 
-- Logical operators (and assignment of)
+Note: good candidate for new contributors
+
+- Logical operators (and assignment of) (Ben is working on that at the moment)
 - Bitwise operators (and assignment of)
 
 We also need to make sure that the others are all tested and implemented.
 
 ## Toplevel object declarations
 
+Note: good candidate for new contributors
+
 This might or might not be implemented yet. Check and test.
 
 ## Nested getters/setters
+
+Note: good candidate for new contributors
 
 Those are getters/setters as local variables. They can appear in the constructor (if the variable is not captured) or in methods. Make sure we have tests and implement them if not already done.
 
@@ -41,6 +47,8 @@ This should already be handled in the model loader, but perhaps not in the compi
 Add support and tests.
 
 ## Named argument lists
+
+Note: good candidate for new contributors
 
 Add simplistic support without binary compatibility, by dropping default values and calling the method with the proper order of parameters as defined during compilation.
 

@@ -32,7 +32,7 @@ assignment/initialization and definite return.
 * generic methods [**done**|todo]
 * covariance / contravariance ("in"/"out") **[done|done]**
 * upper bounds [**done**|todo]
-* type argument inference [partly|todo]
+* type argument inference [done|todo]
 
 ### Expressions:
 * literals (except single-quoted strings) **[done|done]**

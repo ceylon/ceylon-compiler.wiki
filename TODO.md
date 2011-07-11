@@ -59,3 +59,51 @@ Note: is this binary-compatible in Java? i.e.: given Foo.bar(Object...), should 
 
 # M2
 
+## Concrete interface members
+
+There are several ways we can do this. The easiest being that each interface "A" with concrete methods "ret foo(params)" produces a "$$AImpl" Java class with methods "static ret foo(A that, params)", and any implementing class of "A" will have the following placeholder generated:
+
+    ret foo(params){
+      return $$AImpl.foo(this, params);
+    }
+
+This should work if in the body of the interface method we replace any unqualified (or "this" qualified) call to interface method/attributes "foo" into "that.foo".
+
+Note: can we do "super" qualified calls in concrete interface methods? If yes then we need more thinking.
+
+Note: there are more optimal implementations possible with Java 7 invokedynamic but not sure we need to investigate those at this point since this would work.
+
+## Named parameter invocation and default parameters
+
+Non-binary-compatible named-param invocation is already done in M1. 
+
+### Simplistic approach
+
+Binary compatible needs a target method hash to be generated at compile-time and checked at run-time before every invocation (the hash can be computed using reflection and cached, or stored during compilation in additional fields). 
+
+If the check passes we proceed with the normal path of M1 (sequence determined during compilation and normal call).
+
+If not then we need to call a synthetic method which will accept parameters in a key/value format and reorder them properly.
+
+The synthetic method could be on call-site which would limit the number of such methods to only callers that use named-invocation, and then use reflection or compile-time synthetic fields to order parameters and make the call.
+
+Or the synthetic method could be on callee-site, which means that every shared method and every non-shared method that needs it, will have a synthetic method produced to accommodate with key/value named-invocations.
+
+Due to the nature of default parameter values, and because they can be set to any expression, including expressions requiring callee-site private methods/attributes, default param invocation can only be done on callee-site, which would mean that our only solution is to go with callee-site synthetic methods.
+
+### Invokedynamic approach
+
+We should make named-invocation calls invokedynamic calls, which would be resolved by the method resolver at runtime into the proper calling order and get the benefit that any subsequent call would be optimised and run without the proxying.
+
+Not sure yet if that solution also works with default values, but perhaps it does if we can bypass visibility checks at runtime in the proxy and replacing missing values with the default expressions applied to the target callee object.
+
+Note: this requires:
+
+- invokedynamic to really be implemented in the compiler
+- to mark such named-invocation calls somehow so that they can be turned into the proper invokedynamic call by the bytecode generator
+- to implement the runtime proxy
+- a Java 7 VM
+
+### Other solutions
+
+We should look at other languages that have this feature on the JVM, how they implement it. We might be missing much simpler solutions.

@@ -65,6 +65,10 @@ Note: is this binary-compatible in Java? i.e.: given Foo.bar(Object...), should 
 - We need to replace any Ceylon method definition named hashCode and toString into $hashCode and $toString.
 - We need to replace any call to *.hashCode(...) and *.toString(...) into *.$hashCode(...) and *.$toString(...).
 
+## Replace our tools with sh/bat-based scripts
+
+We have three tools in bin/{ceylon,ceylonc,ceylond} which are written in Python and need to be rewritten in shell script (standard /bin/sh for Unices) and batch file (for Windows).
+
 # M2
 
 ## Concrete interface members

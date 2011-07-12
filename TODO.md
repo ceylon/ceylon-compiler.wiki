@@ -92,14 +92,14 @@ Non-binary-compatible named-param invocation is already done in M1.
 ### Simple approach
 
     // ceylon method decl
-    class Foo() { void xy(X x, Y y){} }
+    void xy(X x, Y y) {}
 
     // java method decl
     void xy(X x, Y y) {}
     abstract class xy {
-        abstract X x();
-        abstract Y y();
-        void call() { xy(x(), y()) }
+        abstract X getX();
+        abstract Y getY();
+        void call() { xy(getX(), getY()); }
     }
 
     // ceylon call site
@@ -107,10 +107,10 @@ Non-binary-compatible named-param invocation is already done in M1.
 
     // java call site
     foo.new xy() {
-        X x = new X("foo");
-        Y y = new Y("bar");
-        X x() { return x; }
-        Y y() { return y; }
+        final X x = new X("foo");
+        final Y y = new Y("bar");
+        X getX() { return x; }
+        Y getY() { return y; }
      }.call();
 
 ### Invokedynamic approach

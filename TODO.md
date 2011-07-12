@@ -87,6 +87,17 @@ Note: is this binary-compatible in Java? i.e.: given Foo.bar(Object...), should 
 
 We have three tools in bin/{ceylon,ceylonc,ceylond} which are written in Python and need to be rewritten in shell script (standard /bin/sh for Unices) and batch file (for Windows).
 
+## Produce/consume archives instead of .class files
+
+See how javac can produce ceylon archives instead of .class files. This would solve our case-sensitivity issues on Windows and OSX.
+
+## Polish
+
+- Finish the refactoring of having only one function to do the type checking phases. Turns out we need to remove the parsing function from the TypeChecker constructor (Stef).
+- Report typechecking errors using javac's system. This requires adding some localisation entries somewhere and using those keys otherwise we can't use javac's Log system.
+- Make sure the compiler can automatically add new ceylon files to compile if it has them. It does for Java, not sure it works for Ceylon.
+- Because Eclipse insists on copying .ceylon files to the build folder, we need to make sure the compiler doesn't barf on that, because currently it does and that's not cool and the message is less than clear.
+
 # M2
 
 ## Concrete interface members

@@ -52,6 +52,24 @@ Note: good candidate for new contributors
 
 Add simplistic support without binary compatibility, by dropping default values and calling the method with the proper order of parameters as defined during compilation.
 
+    public abstract class NamedArgumentCall<X> {
+        protected final X instance;
+        public NamedArgumentCall(final X instance, Object... args) {
+            this.instance = instance;
+        }
+    }
+
+    // Ceylon
+    Float z = calcFoo().bar{x = "hello"; y = 10;};
+
+    // Java
+    Float z = new NamedArgumentCall<Foo>(calcFoo(), "hello", 10) {
+        final Float bar() {
+            return instance.bar((String) args[0], (Integer) args[1]);
+        }
+    }.bar();
+
+
 ## Varargs
 
 Support varargs parameters in methods and initialiser. Same sort of implementation as in Java, by making an array out of them on call-site.

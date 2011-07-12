@@ -109,8 +109,8 @@ Non-binary-compatible named-param invocation is already done in M1.
     foo.new xy() {
         final X x = new X("foo");
         final Y y = new Y("bar");
-        X getX() { return x; }
-        Y getY() { return y; }
+        final X getX() { return x; }
+        final Y getY() { return y; }
      }.call();
 
 ### Invokedynamic approach

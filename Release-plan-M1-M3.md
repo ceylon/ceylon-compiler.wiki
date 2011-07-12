@@ -14,7 +14,7 @@ assignment/initialization and definite return.
 * inheritance ("satisfies" and "extends") **[done|done]**
 * "abstract" classes [partly|**done**]
 * "formal" members [partly|**done**]
-* method / attribute refinement ("default", "actual") [partly|**done**]
+* method / attribute refinement ("default", "actual") **[done|done]**
 * class and interface aliases [**done**|small bug]
 * nested methods (closures) **[done|done]**
 * nested getters/setters ?? [**done**|todo]

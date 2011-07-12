@@ -99,7 +99,7 @@ Non-binary-compatible named-param invocation is already done in M1.
     abstract class xy {
         abstract X getX();
         abstract Y getY();
-        void call() { xy(getX(), getY()); }
+        final void call() { xy(getX(), getY()); }
     }
 
     // ceylon call site

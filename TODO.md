@@ -89,19 +89,29 @@ Note: there are more optimal implementations possible with Java 7 invokedynamic 
 
 Non-binary-compatible named-param invocation is already done in M1. 
 
-### Simplistic approach
+### Simple approach
 
-Binary compatible needs a target method hash to be generated at compile-time and checked at run-time before every invocation (the hash can be computed using reflection and cached, or stored during compilation in additional fields). 
+    // ceylon method decl
+    class Foo() { void xy(X x, Y y){} }
 
-If the check passes we proceed with the normal path of M1 (sequence determined during compilation and normal call).
+    // java method decl
+    void xy(X x, Y y) {}
+    abstract class xy {
+        abstract X x();
+        abstract Y y();
+        void call() { xy(x(), y()) }
+    }
 
-If not then we need to call a synthetic method which will accept parameters in a key/value format and reorder them properly.
+    // ceylon call site
+    foo.xy{ x = X("foo"), y = Y("bar")};
 
-The synthetic method could be on call-site which would limit the number of such methods to only callers that use named-invocation, and then use reflection or compile-time synthetic fields to order parameters and make the call.
-
-Or the synthetic method could be on callee-site, which means that every shared method and every non-shared method that needs it, will have a synthetic method produced to accommodate with key/value named-invocations.
-
-Due to the nature of default parameter values, and because they can be set to any expression, including expressions requiring callee-site private methods/attributes, default param invocation can only be done on callee-site, which would mean that our only solution is to go with callee-site synthetic methods.
+    // java call site
+    foo.new xy() {
+        X x = new X("foo");
+        Y y = new Y("bar");
+        X x() { return x; }
+        Y y() { return y; }
+     }.call();
 
 ### Invokedynamic approach
 

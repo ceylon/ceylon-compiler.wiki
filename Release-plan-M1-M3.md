@@ -12,8 +12,8 @@ assignment/initialization and definite return.
 * anonymous classes ("object" declaration) [**done**|todo]
 * type inference with "value" and "function" **[done|done]**
 * inheritance ("satisfies" and "extends") **[done|done]**
-* "abstract" classes [partly|**done**]
-* "formal" members [partly|**done**]
+* "abstract" classes **[done|done]**
+* "formal" members **[done|done]**
 * method / attribute refinement ("default", "actual") **[done|done]**
 * class and interface aliases [**done**|small bug]
 * nested methods (closures) **[done|done]**

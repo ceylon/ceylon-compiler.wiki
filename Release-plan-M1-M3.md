@@ -26,6 +26,7 @@ assignment/initialization and definite return.
 * "if (exists ... )" **[done|done]**
 * "if (nonempty ... )" **[done|done]**
 * "if (is ...)" **[done|done]**
+* "try/catch/finally" ?? [**done**|todo]
 
 ### Generics:
 * generic types **[done|done]**
@@ -82,7 +83,6 @@ and exceptions.
 * enumerated bounds ??
 
 ### Statements:
-* "try/catch/finally"
 * "switch/case"
 
 ### Expressions:

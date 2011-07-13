@@ -26,6 +26,12 @@ Note: good candidate for new contributors
 
 We also need to make sure that the others are all tested and implemented.
 
+## try/catch/finally
+
+- Implement ceylon.language.Usable and ceylon.language.Exception in the runtime
+- Figure out how to deal with Ceylon exceptions (Ask Gavin). They have to be of type ceylon.language.Exception, but since it isn't a subclass of java.lang.Error, we will probably need to wrap our exceptions or do some clever erasure.
+- Also figure out how to catch exceptions thrown from Java code. Since Ceylon doesn't have checked exceptions there is currently no support to know that you must catch exceptions when invoking a Java method that throws.
+
 ## Toplevel object declarations
 
 Note: good candidate for new contributors

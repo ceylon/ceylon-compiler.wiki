@@ -74,6 +74,27 @@ Add simplistic support without binary compatibility, by dropping default values 
         }
     }.bar();
 
+My (Tako's) slightly different suggestion:
+
+    // Create this class in ceylon.language (probably needs entry in SymTab as well)
+    public abstract class NamedArgumentCall<R,X> {
+        protected final X instance;
+        public NamedArgumentCall(final X instance, Object... args) {
+            this.instance = instance;
+        }
+        public abstract R call();
+    }
+
+    // Ceylon
+    Float z = calcFoo().bar{x = "hello"; y = 10;};
+
+    // Java
+    Float z = new NamedArgumentCall<Float, Foo>(calcFoo(), "hello", 10) {
+        final Float call() {
+            return instance.bar((String) args[0], (Integer) args[1]);
+        }
+    }.call();
+
 
 ## Varargs
 

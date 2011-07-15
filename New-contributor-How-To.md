@@ -38,4 +38,81 @@
 
 # Ceylon compiler components
 
-The ceylon compiler is an extension of the Javac compiler, which handles both .java and .ceylon files. Contrary to Javac, all the type checking in the Ceylon compiler is done in the typechecker component (the ceylon-spec project)
+These are the various major parts of the Ceylon compiler.
+
+- Runner commands (for now a few python scripts in ceylon-compiler/bin to start the compiler)
+- Parser (part of the ceylon-spec project, translates ceylon source into a ceylon tree)
+- Type checker (part of the ceylon-spec project, checks a ceylon tree and builds its model)
+- Model (part of the ceylon-spec project, represents meta information about ceylon declarations and types)
+- Generator (translates a ceylon tree and model into a java tree)
+- Model loader (translates compiled java and ceylon class files into a ceylon model)
+- Javac (does all the rest, including type checking java source, loading class files and turning java trees into bytecode)
+- Runtime (copy of the ceylon-spec runtime but coded in Java so we can use it without requiring the compiler to support all the features of the runtime)
+
+The ceylon compiler is an extension of the Javac compiler, which handles both .java and .ceylon files.
+
+The process for the code is roughly the following:
+
+1. You invoke bin/ceylonc
+1. It calls in com.redhat.ceylon.compiler.tools.LanguageCompiler
+1. That parses every ceylon file into a ceylon tree
+1. LanguageCompiler's superclass calls com.redhat.ceylon.compiler.codegen.CeylonEnter
+1. CeylonEnter loads compiled java classes and starts building a model (java.lang.*, ceylon.language.*, com.redhat.ceylon.compiler.metadata.java.*)
+1. CeylonEnter invokes the typechecker on the ceylon trees
+1. The typechecker loads more compiled classes with the help of the model loader
+1. We run the generator com.redhat.ceylon.compiler.codegen.Gen2 on the ceylon trees, to produce java trees
+1. We hand over the java trees to javac, which compiles them into bytecode
+
+Now let's see each relevant part in more details
+
+## Runner commands
+
+We have three:
+
+- ceylonc: invokes the compiler, takes similar arguments to javac
+- ceylon: runs a ceylon toplevel method, takes similar arguments to java
+- ceylond: generates documentation for ceylon files, takes similar arguments to javadoc
+
+They are now in Python, to be rewritten in Bash and Windows Batch files.
+
+## Parser, Typechecker and Model
+
+They are part of the ceylon-spec project and we don't usually contribute to them. If we need something fixed in there, ask Gavin or Emmanuel.
+
+## Generator
+
+Those are the classes in com.redhat.ceylon.compiler.codegen.*Gen*. Gen2 is the root, it has the following interesting methods:
+
+- makeJCCompilationUnitPlaceholder() which is invoked after parsing a ceylon tree to generate an empty java tree with a reference to the ceylon tree which we'll need later.
+- convertAfterTypeChecking() which is invoked by CeylonEnter and fills a java tree from a type-checked ceylon tree with its model built
+- various methods for use by deleguate generators
+
+The code generation is split in ClassGen, ExpressionGen and StatementGen.
+
+The general strategy is to walk a ceylon tree using a visitor which adds support for a specific ceylon tree node (see com.redhat.ceylon.compiler.typechecker.tree.Tree) and invokes the proper convert(Tree.Something) method on the proper Gen part.
+
+## Model Loader
+
+Most of the stuff is in com.redhat.ceylon.compiler.codegen.CeylonModelLoader. The trick here is to load compiled java/ceylon classes and to convert them to ceylon Model classes (com.redhat.ceylon.compiler.typechecker.model.Declaration). 
+
+Because classes contain references to other classes which may not have been translated yet, we do this process in two phases:
+
+- Declaration convertToDeclaration(ClassSymbol): creates a mostly-empty lazy Declaration for a given compiled class (see LazyValue, LazyClass, LazyInterface) which will be auto-completed lazily on demand when the typechecker needs the info.
+- complete() which completes the lazy Declarations by looking deep into the compiled classes to generate the complete Model (for instance looking at a class's methods, attributes, super type, interfaces…)
+
+## Tests
+
+We have the following types of tests:
+
+- Gen tests: we make a test ceylon file for a single compiler feature (for instance `foo()` to test a method call), which we compile and check that the java output matches the expected java code.
+- Model loader tests: we make a test ceylon file with all variations of a feature (for instance all possible ways to declare a method, or an attribute), we compile it, then we compile another ceylon file which contains a reference to declarations from the first ceylon file, which are then loaded from the compiled class, via the model loader. We then compare the typechecker's model from the first compilation with the model loader's model from the second to see if everything matches.
+- Runner tests: we compile a ceylon file and run it to see if it runs
+- Unit tests: we test various methods of the compiler in a classic way
+
+In the future we will need more tests:
+
+- Runtime model tests: to make sure the runtime corresponds to the typechecker's runtime. So we load the runtime using only the typechecker, get its model, then load our java runtime using the model loader and compare. That will help with syncing our runtime.
+- Ceylon unit tests: we write the tests in ceylon and run them.
+
+# Typical work in Gen
+

@@ -35,3 +35,7 @@
 1. Now you can go back to your master branch and ask for new things to do: `$ git checkout master`
 1. Don't forget to keep your master branch up-to-date and push it to your fork: `$ git pull origin master; git push`
 1. WHEN your work has been accepted upstream (and not before) you can delete you feature branch: `$ git branch -d my-next-feature-name`
+
+# Ceylon compiler components
+
+The ceylon compiler is an extension of the Javac compiler, which handles both .java and .ceylon files. Contrary to Javac, all the type checking in the Ceylon compiler is done in the typechecker component (the ceylon-spec project)

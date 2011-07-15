@@ -7,4 +7,6 @@ Welcome to the ceylon-compiler wiki!
 
 [[TODO]]
 
+[[New-contributor-How-To]]
+
 [Ceylon Declarations With Equivalent Java](http://in.relation.to/Tutorials/CeylonDeclarationsWithEquivalentJava)

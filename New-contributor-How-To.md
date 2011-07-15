@@ -116,3 +116,20 @@ In the future we will need more tests:
 
 # Typical work in Gen
 
+1. Find a feature to add (or find a test to fix, then skip to #4)
+1. Make sure no tests exist for it (or find a failing test for it)
+1. Write a test for it (find a proper place)
+1. Add the `.ceylon` file for the test
+1. Add the JUnit `@Test` method to invoke the test
+1. Run the test
+1. Look at the output, you will see the ceylon tree and the java output (unless an exception is thrown)
+1. If an exception is thrown, fix the exception, commit the fix and start over
+1. If not, look at the java code
+1. If the java code doesn't look correct, either correct it or ask on the mailing list how to correct it
+1. Save the java code to the `.src` file
+1. Run the test
+1. If the test passes, commit and make pull request
+1. If the java code doesn't match the expected java code, then go find where it fails in the Generator
+1. If there is already a visitor method for the tree node type that fails (see the tree dump), find its convert() method to fix it
+1. If not, add a visitor method for the failing tree node and a convert() method for it
+1. Run the test and repeat until fixed

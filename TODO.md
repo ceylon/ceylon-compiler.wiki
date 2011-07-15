@@ -28,12 +28,12 @@ We also need to make sure that the others are all tested and implemented.
 ## try/catch/finally
 
 - Implement ceylon.language.Usable and ceylon.language.Exception in the runtime
-- Figure out how to deal with Ceylon exceptions (Ask Gavin). They have to be of type ceylon.language.Exception, but since it isn't a subclass of java.lang.Error, we will probably need to wrap our exceptions or do some clever erasure.
+- Figure out how to deal with Ceylon exceptions (Ask Gavin). They have to be of type ceylon.language.Exception, we will need to do erasure to java.lang.RuntimeException.
 - Also figure out how to catch exceptions thrown from Java code. Since Ceylon doesn't have checked exceptions there is currently no support to know that you must catch exceptions when invoking a Java method that throws.
 
 ## Toplevel object declarations
 
-Note: good candidate for new contributors
+Sergej is working on this.
 
 This might or might not be implemented yet. Check and test.
 
@@ -110,6 +110,8 @@ Note: is this binary-compatible in Java? i.e.: given Foo.bar(Object...), should 
 - We need to replace any call to *.hashCode(...) and *.toString(...) into *.$hashCode(...) and *.$toString(...).
 
 ## Replace our tools with sh/bat-based scripts
+
+Sergej is going to take this.
 
 We have three tools in bin/{ceylon,ceylonc,ceylond} which are written in Python and need to be rewritten in shell script (standard /bin/sh for Unices) and batch file (for Windows).
 

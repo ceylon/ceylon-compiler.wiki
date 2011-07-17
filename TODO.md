@@ -33,9 +33,7 @@ We also need to make sure that the others are all tested and implemented.
 
 ## Toplevel object declarations
 
-Sergej is working on this.
-
-This might or might not be implemented yet. Check and test.
+Should be working now. Check and test.
 
 ## Nested getters/setters
 

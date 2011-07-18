@@ -17,6 +17,38 @@ Note that we will need model loader tests for all these, and for any missing fea
 
 This task will also imply adding the proper model annotations to the compiler generation since they need to be done in sync.
 
+## Change the for loop implementation
+
+The current implementation of the for loop for this Ceylon code:
+
+    for(Integer j in seq){
+        break;
+    }
+
+Yields this:
+
+    boolean $ceylontmp2 = true;
+    .ceylon.language.Iterator<Integer> $j$iter$3 = seq.iterator();
+    while ($j$iter$3.getHead() != null) {
+        final Integer j = $j$iter$3.getHead();
+        $ceylontmp2 = false;
+        break;
+        $j$iter$3 = $j$iter$3.getTail();
+    }
+
+Which is a problem because we don't know what the loop's block might be so we can generate dead code like that, which doesn't pass the compiler.
+
+Here is an alternative implementation we should do to fix this issue:
+
+    boolean $ceylontmp2 = true;
+    for (.ceylon.language.Iterator<Integer> $j$iter$3 = seq.iterator();
+        $j$iter$3.getHead() != null; 
+        $j$iter$3 = $j$iter$3.getTail()) {
+        final Integer j = $j$iter$3.getHead();
+        $ceylontmp2 = false;
+        break;
+    }
+
 ## Missing operators
 
 Note: good candidate for new contributors

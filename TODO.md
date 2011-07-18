@@ -145,6 +145,12 @@ Sergej is going to take this.
 
 We have three tools in bin/{ceylon,ceylonc,ceylond} which are written in Python and need to be rewritten in shell script (standard /bin/sh for Unices) and batch file (for Windows).
 
+## Make ./bin/ceylon more user-friendly
+
+Note: good for new contributors.
+
+It should support no parameters and -help parameters rather than the ugly exceptions it now throws.
+
 ## Produce/consume archives instead of .class files
 
 See how javac can produce ceylon archives instead of .class files. This would solve our case-sensitivity issues on Windows and OSX.

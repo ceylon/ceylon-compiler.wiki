@@ -8,7 +8,7 @@ Specifically we need to be able to handle:
 
 - Toplevel methods
 - Toplevel object declarations
-- Class attributes
+- <del>Class attributes<del>
 - Class object declarations
 - Erased types
 - Type parameter bounds (including erased bounds)

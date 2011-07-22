@@ -6,9 +6,10 @@ List of things to do.
 
 Specifically we need to be able to handle:
 
-- Toplevel methods
+- <del>Toplevel methods</del>
+- <del>Toplevel attributes</del>
 - Toplevel object declarations
-- <del>Class attributes<del>
+- <del>Class attributes</del>
 - Class object declarations
 - Erased types
 - Type parameter bounds (including erased bounds)

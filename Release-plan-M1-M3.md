@@ -59,7 +59,7 @@ assignment/initialization and definite return.
 * "shared" members + visibility rules [**done**|?]
 * erasure of Void/Object/Nothing/Equality/IdentifiableObject **[done|done]**
 * optimization of locals in class initializer **[done|done]**
-* sequenced (varargs) parameters ??
+* sequenced (varargs) parameters [**done**|todo]
 
 ### Types:
 * "Boolean"

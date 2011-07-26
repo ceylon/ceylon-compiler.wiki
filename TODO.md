@@ -29,6 +29,12 @@ Note: good candidate for new contributors
 
 Make sure that every M1 operator is tested and implemented.
 
+## Support "outer"
+
+Note: good candidate for new contributors
+
+Make sure we support the "outer" keyword and map it properly in Java.
+
 ## try/catch/finally
 
 - Implement ceylon.language.Usable and ceylon.language.Exception in the runtime

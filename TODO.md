@@ -23,13 +23,11 @@ Note that we will need model loader tests for all these, and for any missing fea
 
 This task will also imply adding the proper model annotations to the compiler generation since they need to be done in sync.
 
-## Missing operators
+## Test operators
 
 Note: good candidate for new contributors
 
-- Bitwise operators (and assignment of) (Actually we could live without these in M1, we even need to figure out whether we can implement them in M1 without additional runtime classes)
-
-We also need to make sure that the others are all tested and implemented.
+Make sure that every M1 operator is tested and implemented.
 
 ## try/catch/finally
 
@@ -127,6 +125,12 @@ See how javac can produce ceylon archives instead of .class files. This would so
 - Because Eclipse insists on copying .ceylon files to the build folder, we need to make sure the compiler doesn't barf on that, because currently it does and that's not cool and the message is less than clear.
 
 # M2
+
+## Missing operators
+
+Note: good candidate for new contributors
+
+- Bitwise operators (and assignment of) (Actually we could live without these in M1, we even need to figure out whether we can implement them in M1 without additional runtime classes)
 
 ## Concrete interface members
 

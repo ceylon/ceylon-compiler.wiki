@@ -7,10 +7,15 @@ List of things to do.
 Specifically we need to be able to handle:
 
 - <del>Toplevel methods</del>
+- Local methods?
 - <del>Toplevel attributes</del>
-- Toplevel object declarations
 - <del>Class attributes</del>
+- Local attributes?
+- <del>Toplevel object declarations</del>
 - Class object declarations
+- Local object declarations?
+- Inner classes
+- Local classes
 - Erased types
 - Type parameter bounds (including erased bounds)
 

@@ -23,6 +23,10 @@ Note that we will need model loader tests for all these, and for any missing fea
 
 This task will also imply adding the proper model annotations to the compiler generation since they need to be done in sync.
 
+## Test java keyword avoidance
+
+Make sure that whatever name we use for Ceylon declaration works if it's also a Java keyword: variable name, class name, method name, parameter name, generic parameter name, everything. This might need some fixes in the model loader as well.
+
 ## Test operators
 
 Note: good candidate for new contributors

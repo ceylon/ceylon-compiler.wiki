@@ -44,7 +44,7 @@ These are the various major parts of the Ceylon compiler.
 - Parser (part of the ceylon-spec project, translates ceylon source into a ceylon tree)
 - Type checker (part of the ceylon-spec project, checks a ceylon tree and builds its model)
 - Model (part of the ceylon-spec project, represents meta information about ceylon declarations and types)
-- Generator (translates a ceylon tree and model into a java tree)
+- Transformer (translates a ceylon tree and model into a java tree)
 - Model loader (translates compiled java and ceylon class files into a ceylon model)
 - Javac (does all the rest, including type checking java source, loading class files and turning java trees into bytecode)
 - Runtime (copy of the ceylon-spec runtime but coded in Java so we can use it without requiring the compiler to support all the features of the runtime)
@@ -60,7 +60,7 @@ The process for the code is roughly the following:
 1. CeylonEnter loads compiled java classes and starts building a model (java.lang.*, ceylon.language.*, com.redhat.ceylon.compiler.metadata.java.*)
 1. CeylonEnter invokes the typechecker on the ceylon trees
 1. The typechecker loads more compiled classes with the help of the model loader
-1. We run the generator com.redhat.ceylon.compiler.codegen.Gen2 on the ceylon trees, to produce java trees
+1. We run the transformer com.redhat.ceylon.compiler.codegen.CeylonTransformer on the ceylon trees, to produce java trees
 1. We hand over the java trees to javac, which compiles them into bytecode
 
 Now let's see each relevant part in more details
@@ -73,23 +73,21 @@ We have three:
 - ceylon: runs a ceylon toplevel method, takes similar arguments to java
 - ceylond: generates documentation for ceylon files, takes similar arguments to javadoc
 
-They are now in Python, to be rewritten in Bash and Windows Batch files.
-
 ## Parser, Typechecker and Model
 
 They are part of the ceylon-spec project and we don't usually contribute to them. If we need something fixed in there, ask Gavin or Emmanuel.
 
 ## Generator
 
-Those are the classes in com.redhat.ceylon.compiler.codegen.*Gen*. Gen2 is the root, it has the following interesting methods:
+Those are the classes in com.redhat.ceylon.compiler.codegen.*Transformer*. CeylonTransformer is the root, it has the following interesting methods:
 
 - makeJCCompilationUnitPlaceholder() which is invoked after parsing a ceylon tree to generate an empty java tree with a reference to the ceylon tree which we'll need later.
 - convertAfterTypeChecking() which is invoked by CeylonEnter and fills a java tree from a type-checked ceylon tree with its model built
 - various methods for use by deleguate generators
 
-The code generation is split in ClassGen, ExpressionGen and StatementGen.
+The code generation is split in ClassTransformer, ExpressionTransformer and StatementTransformer.
 
-The general strategy is to walk a ceylon tree using a visitor which adds support for a specific ceylon tree node (see com.redhat.ceylon.compiler.typechecker.tree.Tree) and invokes the proper convert(Tree.Something) method on the proper Gen part.
+The general strategy is to walk a ceylon tree using a visitor which adds support for a specific ceylon tree node (see com.redhat.ceylon.compiler.typechecker.tree.Tree) and invokes the proper transformer(Tree.Something) method on the proper Gen part.
 
 ## Model Loader
 
@@ -104,7 +102,7 @@ Because classes contain references to other classes which may not have been tran
 
 We have the following types of tests:
 
-- Gen tests: we make a test ceylon file for a single compiler feature (for instance `foo()` to test a method call), which we compile and check that the java output matches the expected java code.
+- Transformer tests: we make a test ceylon file for a single compiler feature (for instance `foo()` to test a method call), which we compile and check that the java output matches the expected java code.
 - Model loader tests: we make a test ceylon file with all variations of a feature (for instance all possible ways to declare a method, or an attribute), we compile it, then we compile another ceylon file which contains a reference to declarations from the first ceylon file, which are then loaded from the compiled class, via the model loader. We then compare the typechecker's model from the first compilation with the model loader's model from the second to see if everything matches.
 - Runner tests: we compile a ceylon file and run it to see if it runs
 - Unit tests: we test various methods of the compiler in a classic way
@@ -114,7 +112,7 @@ In the future we will need more tests:
 - Runtime model tests: to make sure the runtime corresponds to the typechecker's runtime. So we load the runtime using only the typechecker, get its model, then load our java runtime using the model loader and compare. That will help with syncing our runtime.
 - Ceylon unit tests: we write the tests in ceylon and run them.
 
-# Typical work in Gen
+# Typical work in Transformer
 
 1. Find a feature to add (or find a test to fix, then skip to #4)
 1. Make sure no tests exist for it (or find a failing test for it)
@@ -129,7 +127,7 @@ In the future we will need more tests:
 1. Save the java code to the `.src` file
 1. Run the test
 1. If the test passes, commit and make pull request
-1. If the java code doesn't match the expected java code, then go find where it fails in the Generator
-1. If there is already a visitor method for the tree node type that fails (see the tree dump), find its convert() method to fix it
-1. If not, add a visitor method for the failing tree node and a convert() method for it
+1. If the java code doesn't match the expected java code, then go find where it fails in the Transformer
+1. If there is already a visitor method for the tree node type that fails (see the tree dump), find its transform() method to fix it
+1. If not, add a visitor method for the failing tree node and a transform() method for it
 1. Run the test and repeat until fixed

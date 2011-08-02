@@ -31,10 +31,9 @@ assignment/initialization and definite return.
 
 ### Generics:
 * generic types **[done|done]**
-* generic methods [**done**|todo]
+* generic methods [**done**|needs tests]
 * covariance / contravariance ("in"/"out") **[done|done]**
 * upper bounds [**done**|todo]
-* invocations with type arguments [**done**|todo]
 * type argument inference **[done]**
 
 ### Expressions:
@@ -49,6 +48,7 @@ assignment/initialization and definite return.
 * sequence instantiation "{ x, z, y}" **[done|done]**
 * positional argument lists **[done|done]**
 * named argument lists ?? [**done**|todo]
+* invocations with type arguments [**done**|todo]
 
 ### Misc:
 * union types "A|B" [**done**|needs tests]

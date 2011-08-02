@@ -33,7 +33,7 @@ assignment/initialization and definite return.
 * generic types **[done|done]**
 * generic methods [**done**|needs tests]
 * covariance / contravariance ("in"/"out") **[done|done]**
-* upper bounds [**done**|todo]
+* upper bounds [**done**|needs tests]
 * type argument inference **[done]**
 
 ### Expressions:

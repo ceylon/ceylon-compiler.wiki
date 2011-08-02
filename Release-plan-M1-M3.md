@@ -33,7 +33,8 @@ assignment/initialization and definite return.
 * generic methods [**done**|todo]
 * covariance / contravariance ("in"/"out") **[done|done]**
 * upper bounds [**done**|todo]
-* type argument inference [**done**|todo]
+* invocations with type arguments [**done**|todo]
+* type argument inference **[done]**
 
 ### Expressions:
 * literals (except single-quoted strings) **[done|done]**
@@ -50,15 +51,17 @@ assignment/initialization and definite return.
 
 ### Misc:
 * union types "A|B" [**done**|todo]
-* type name abbreviations "T[]" and "T?" [**done**|todo]
+* type name abbreviations "T[]" and "T?" **[done]**
+* type inference with "function" and "value" **[done]**
 * imports [**done**|todo]
-* initialization/declaration section rules [partly|todo]
-* definite assignment/initialization rules [**done**|?]
-* definite return rules [**done**|?]
-* methods/attributes with named arguments [**done**|todo]
-* "shared" members + visibility rules [**done**|?]
-* erasure of Void/Object/Nothing/Equality/IdentifiableObject **[done|done]**
-* optimization of locals in class initializer **[done|done]**
+* initialization/declaration section rules **[done]**
+* definite assignment/initialization rules **[done]**
+* definite return rules **[done]**
+* methods/attributes with named arguments **[done]**
+* "shared" members + visibility rules **[done]**
+* erasure of Void/Object/Nothing/Equality/IdentifiableObject [partly]
+* optimization of primitives with auto(un)boxing [partly]
+* optimization of locals in class initializer **[done]**
 * sequenced (varargs) parameters [**done**|todo]
 
 ### Types:
@@ -91,7 +94,6 @@ and exceptions.
 ### Misc:
 * defaulted parameters ??
 * exhaustive case lists
-* optimization of primitives with auto(un)boxing
 
 ### Types:
 * most of "ceylon.language" (no metamodel)

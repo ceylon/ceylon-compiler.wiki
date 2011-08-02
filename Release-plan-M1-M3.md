@@ -16,9 +16,9 @@ assignment/initialization and definite return.
 * "formal" members **[done|done]**
 * method / attribute refinement ("default", "actual") **[done|done]**
 * class and interface aliases [**done**|small bug]
-* nested methods (closures) **[done|done]**
-* nested getters/setters [**done**|bug]
-* nested classes (in methods, not member classes) **[done|needs tests]**
+* block-nested methods (closures) **[done|done]**
+* block-nested getters/setters [**done**|bug]
+* block-nested classes (not member classes) [**done**|needs tests]
 
 ### Statements:
 * expression statements **[done|done]**

@@ -18,6 +18,7 @@ assignment/initialization and definite return.
 * class and interface aliases [**done**|small bug]
 * nested methods (closures) **[done|done]**
 * nested getters/setters [**done**|bug]
+* nested classes (in methods, not member classes) **[done|needs tests]**
 
 ### Statements:
 * expression statements **[done|done]**
@@ -50,7 +51,7 @@ assignment/initialization and definite return.
 * named argument lists ?? [**done**|todo]
 
 ### Misc:
-* union types "A|B" [**done**|todo]
+* union types "A|B" [**done**|needs tests]
 * type name abbreviations "T[]" and "T?" **[done]**
 * type inference with "function" and "value" **[done]**
 * imports [**done**|todo]
@@ -100,12 +101,12 @@ and exceptions.
 * most of "ceylon.language" (no metamodel)
 
 ## M3:
-Annotations, nested/member classes, type aliases, advanced generics,
+Annotations, member classes, type aliases, advanced generics,
 metamodel, interception.
 
 ### Declarations:
 * annotations
-* nested and member classes
+* member classes
 
 ### Generics:
 * reified generics

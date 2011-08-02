@@ -19,6 +19,7 @@ assignment/initialization and definite return.
 * block-nested methods (closures) **[done|done]**
 * block-nested getters/setters [**done**|bug]
 * block-nested classes (not member classes) [**done**|needs tests]
+* block-nested anonymous classes [**done**|todo]
 
 ### Statements:
 * expression statements **[done|done]**
@@ -49,6 +50,7 @@ assignment/initialization and definite return.
 * positional argument lists **[done|done]**
 * named argument lists ?? [**done**|todo]
 * invocations with type arguments [**done**|todo]
+* assignment [**done**|todo]
 
 ### Misc:
 * union types "A|B" [**done**|needs tests]

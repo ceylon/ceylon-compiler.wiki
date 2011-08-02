@@ -17,7 +17,7 @@ assignment/initialization and definite return.
 * method / attribute refinement ("default", "actual") **[done|done]**
 * class and interface aliases [**done**|small bug]
 * nested methods (closures) **[done|done]**
-* nested getters/setters ?? [**done**|todo]
+* nested getters/setters [**done**|bug]
 
 ### Statements:
 * expression statements **[done|done]**
@@ -63,6 +63,7 @@ assignment/initialization and definite return.
 * optimization of primitives with auto(un)boxing [partly]
 * optimization of locals in class initializer **[done]**
 * sequenced (varargs) parameters [**done**|todo]
+* capture of "variable" locals ?? [**done**|todo]
 
 ### Types:
 * "Boolean"

@@ -10,15 +10,28 @@ assignment/initialization and definite return.
 * simple attributes + locals with specifiers **[done|done]**
 * attribute getters/setters with blocks **[done|done]**
 * anonymous classes ("object" declaration) [**done**|todo]
-* type inference with "value" and "function" **[done|done]**
 * inheritance ("satisfies" and "extends") **[done|done]**
 * "abstract" classes **[done|done]**
 * "formal" members **[done|done]**
 * method / attribute refinement ("default", "actual") **[done|done]**
 * class and interface aliases [**done**|small bug]
+
+* toplevel interfaces **[done|done]**
+* toplevel classes **[done|done]**
+* toplevel methods **[done|done]**
+* toplevel simple attributes **[done|done]**
+* toplevel getters **[done|done]**
+* toplevel anonymous classes **[done|done]**
+
+* member methods **[done|done]**
+* member simple attributes **[done|done]**
+* member getters/setters **[done|done]**
+* member anonymous classes [**done**|todo]
+
+* locals **[done|done]**
 * block-nested methods (closures) **[done|done]**
 * block-nested getters/setters [**done**|bug]
-* block-nested classes (not member classes) [**done**|needs tests]
+* block-nested classes [**done**|needs tests]
 * block-nested anonymous classes [**done**|todo]
 
 ### Statements:

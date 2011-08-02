@@ -16,6 +16,7 @@ assignment/initialization and definite return.
 * method / attribute refinement ("default", "actual") **[done|done]**
 * class and interface aliases [**done**|small bug]
 
+#### Toplevel declarations
 * toplevel interfaces **[done|done]**
 * toplevel classes **[done|done]**
 * toplevel methods **[done|done]**
@@ -23,11 +24,13 @@ assignment/initialization and definite return.
 * toplevel getters **[done|done]**
 * toplevel anonymous classes **[done|done]**
 
+#### Member declarations
 * member methods **[done|done]**
 * member simple attributes **[done|done]**
 * member getters/setters **[done|done]**
 * member anonymous classes [**done**|todo]
 
+#### Block-local declarations
 * locals **[done|done]**
 * block-nested methods (closures) **[done|done]**
 * block-nested getters/setters [**done**|bug]

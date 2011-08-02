@@ -24,7 +24,7 @@ assignment/initialization and definite return.
 * specification statements **[done|done]**
 * control structures except "try/catch/finally" and "switch/case" **[done|done]**
 * "if (exists ... )" **[done|done]**
-* "if (nonempty ... )" **[done|done]**
+* "if (nonempty ... )" [**done**|bug]
 * "if (is ...)" **[done|done]**
 * "try/catch/finally" ?? [**done**|todo]
 

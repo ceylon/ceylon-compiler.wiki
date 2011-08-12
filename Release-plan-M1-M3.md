@@ -67,6 +67,7 @@ assignment/initialization and definite return.
 * named argument lists ?? [**done**|todo]
 * invocations with type arguments [**done**|todo]
 * assignment [**done**|todo]
+* numeric widening?? [**done**|todo]
 
 ### Misc:
 * union types "A|B" [**done**|needs tests]

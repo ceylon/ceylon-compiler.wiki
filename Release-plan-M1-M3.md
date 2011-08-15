@@ -44,7 +44,7 @@ assignment/initialization and definite return.
 * "if (exists ... )" **[done|done]**
 * "if (nonempty ... )" [**done**|bug]
 * "if (is ...)" **[done|done]**
-* "try/catch/finally" ?? [**done**|todo]
+* "try/catch/finally" (no resource) [**done**|todo]
 
 ### Generics:
 * generic types **[done|done]**
@@ -108,6 +108,7 @@ and exceptions.
 
 ### Statements:
 * "switch/case"
+* "try" with resource
 
 ### Expressions:
 * Method references

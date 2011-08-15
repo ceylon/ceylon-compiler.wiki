@@ -64,7 +64,7 @@ assignment/initialization and definite return.
 * instantiation **[done|done]**
 * sequence instantiation "{ x, z, y}" **[done|done]**
 * positional argument lists **[done|done]**
-* named argument lists ?? [**done**|todo]
+* named argument lists (no object/method/getter args) [**done**|todo]
 * invocations with type arguments [**done**|todo]
 * assignment [**done**|todo]
 * numeric widening?? [**done**|todo]
@@ -111,6 +111,7 @@ and exceptions.
 
 ### Expressions:
 * Method references
+* object/method/getter args in named argument lists
 
 ### Misc:
 * defaulted parameters ??

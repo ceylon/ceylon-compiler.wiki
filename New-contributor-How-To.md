@@ -33,7 +33,7 @@
 1. Describe your work and click on `Send pull request`
 1. Now the compiler team will be notified and incorporate the patches in upstream.
 1. Now you can go back to your master branch and ask for new things to do: `$ git checkout master`
-1. Don't forget to keep your master branch up-to-date and push it to your fork: `$ git pull origin master; git push`
+1. Don't forget to keep your master branch up-to-date and push it to your fork: `$ git pull upstream master; git push`
 1. WHEN your work has been accepted upstream (and not before) you can delete you feature branch: `$ git branch -d my-next-feature-name`
 
 # Ceylon compiler components

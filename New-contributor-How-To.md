@@ -8,7 +8,7 @@
 1. Clone ceylon-compiler on your machine
 `$ git clone git@github.com:YOUR_GITHUB_USERNAME/ceylon-compiler.git`
 1. Add the upstream remote:
-`$ cd ceylon-spec; git remote add upstream git@github.com:ceylon/ceylon-compiler.git`
+`$ cd ceylon-compiler; git remote add upstream git@github.com:ceylon/ceylon-compiler.git`
 1. Run the tests to check that everything is working (a few tests may fail)
 `ant test`
 1. Import both projects into Eclipse (see README.Eclipse in ceylon-compiler)

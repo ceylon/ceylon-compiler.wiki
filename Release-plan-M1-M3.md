@@ -58,13 +58,13 @@ assignment/initialization and definite return.
 * string templates (interpolation) **[done]**
 * self references ("this", "super") **[done]**
 * attribute evaluation/assignment **[done]**
-* operators (most of them) [**done**|todo]
+* operators (all of them except slots and those that depend on Gettable/Callable) [**done**|todo]
 * parenthesized expressions [**done**|?]
 * method invocation (except callable arguments) **[done]**
 * instantiation **[done|done]**
 * sequence instantiation "{ x, z, y}" **[done]**
 * positional argument lists **[done]**
-* named argument lists (no object/method/getter args) **[done|done]**
+* named argument lists (no object/method/getter args) **[done]**
 * invocations with type arguments [**done**|todo]
 * assignment **[done]**
 

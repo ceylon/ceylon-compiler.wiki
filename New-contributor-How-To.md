@@ -34,7 +34,7 @@
 1. Now the compiler team will be notified and incorporate the patches in upstream.
 1. Now you can go back to your master branch and ask for new things to do: `$ git checkout master`
 1. Don't forget to keep your master branch up-to-date and push it to your fork: `$ git pull upstream master; git push`
-1. WHEN your work has been accepted upstream (and not before) you can delete you feature branch (locally and remotely): `$ git branch -d next-feature-name,$ git push origin :next-feature-name` 
+1. WHEN your work has been accepted upstream (and not before) you can delete you feature branch (locally and remotely): `$ git branch -d next-feature-name; $ git push origin :next-feature-name` 
 
 ## Structuring your commits
 
@@ -66,28 +66,28 @@ Fix #123: Support multiple/configurable module repos
 
 These are the various major parts of the Ceylon compiler.
 
-- Runner commands (for now a few python scripts in ceylon-compiler/bin to start the compiler)
+- Runner commands (for now a few scripts in `ceylon-compiler/bin` to start the compiler)
 - Parser (part of the ceylon-spec project, translates ceylon source into a ceylon tree)
 - Type checker (part of the ceylon-spec project, checks a ceylon tree and builds its model)
 - Model (part of the ceylon-spec project, represents meta information about ceylon declarations and types)
 - Transformer (translates a ceylon tree and model into a java tree)
 - Model loader (translates compiled java and ceylon class files into a ceylon model)
 - Javac (does all the rest, including type checking java source, loading class files and turning java trees into bytecode)
-- Runtime (copy of the ceylon-spec runtime but coded in Java so we can use it without requiring the compiler to support all the features of the runtime)
+- Runtime (part of the `ceylon.language` project, this includes a version of the runtime coded in Java so we can use it without requiring the compiler to support all the features of the runtime)
 
-The ceylon compiler is an extension of the Javac compiler, which handles both .java and .ceylon files.
+The `ceylonc` compiler is an extension of the `javac` compiler, which handles *both* .java and .ceylon files.
 
 The process for the code is roughly the following:
 
-1. You invoke bin/ceylonc
-1. It calls in com.redhat.ceylon.compiler.tools.LanguageCompiler
+1. You invoke `bin/ceylonc`
+1. It calls in `com.redhat.ceylon.compiler.java.tools.LanguageCompiler`
 1. That parses every ceylon file into a ceylon tree
-1. LanguageCompiler's superclass calls com.redhat.ceylon.compiler.codegen.CeylonEnter
-1. CeylonEnter loads compiled java classes and starts building a model (java.lang.*, ceylon.language.*, com.redhat.ceylon.compiler.metadata.java.*)
-1. CeylonEnter invokes the typechecker on the ceylon trees
+1. `LanguageCompiler`'s superclass calls `com.redhat.ceylon.compiler.java.loader.CeylonEnter`
+1. `CeylonEnter` loads compiled java classes and starts building a model (java.lang.*, ceylon.language.*, com.redhat.ceylon.compiler.metadata.java.*)
+1. `CeylonEnter` invokes the typechecker on the ceylon trees
 1. The typechecker loads more compiled classes with the help of the model loader
-1. We run the transformer com.redhat.ceylon.compiler.codegen.CeylonTransformer on the ceylon trees, to produce java trees
-1. We hand over the java trees to javac, which compiles them into bytecode
+1. We run the transformer `com.redhat.ceylon.compiler.java.codegen.CeylonTransformer` on the ceylon trees, to produce java trees
+1. We hand over the java trees to `javac`, which compiles them into bytecode
 
 Now let's see each relevant part in more details
 
@@ -95,9 +95,9 @@ Now let's see each relevant part in more details
 
 We have three:
 
-- ceylonc: invokes the compiler, takes similar arguments to javac
-- ceylon: runs a ceylon toplevel method, takes similar arguments to java
-- ceylond: generates documentation for ceylon files, takes similar arguments to javadoc
+- `ceylonc`: invokes the compiler, takes similar arguments to `javac`
+- `ceylon`: runs a ceylon toplevel method, takes similar arguments to `java`
+- `ceylond`: generates documentation for ceylon files, takes similar arguments to `javadoc`
 
 ## Parser, Typechecker and Model
 
@@ -105,24 +105,24 @@ They are part of the ceylon-spec project and we don't usually contribute to them
 
 ## Generator
 
-Those are the classes in com.redhat.ceylon.compiler.codegen.*Transformer*. CeylonTransformer is the root, it has the following interesting methods:
+Those are the classes in `com.redhat.ceylon.compiler.java.codegen`. `CeylonTransformer` is the root, it has the following interesting methods:
 
-- makeJCCompilationUnitPlaceholder() which is invoked after parsing a ceylon tree to generate an empty java tree with a reference to the ceylon tree which we'll need later.
-- convertAfterTypeChecking() which is invoked by CeylonEnter and fills a java tree from a type-checked ceylon tree with its model built
-- various methods for use by deleguate generators
+- `makeJCCompilationUnitPlaceholder()` which is invoked after parsing a ceylon tree to generate an empty java tree with a reference to the ceylon tree which we'll need later.
+- `convertAfterTypeChecking()` which is invoked by `CeylonEnter` and fills a java tree from a type-checked ceylon tree with its model built
+- various methods for use by delegate generators
 
-The code generation is split in ClassTransformer, ExpressionTransformer and StatementTransformer.
+The code generation is split in `ClassTransformer`, `ExpressionTransformer` and `StatementTransformer`.
 
-The general strategy is to walk a ceylon tree using a visitor which adds support for a specific ceylon tree node (see com.redhat.ceylon.compiler.typechecker.tree.Tree) and invokes the proper transformer(Tree.Something) method on the proper Gen part.
+The general strategy is to walk a ceylon tree using a visitor which adds support for a specific ceylon tree node (see `com.redhat.ceylon.compiler.typechecker.tree.Tree`) and invokes the proper `transformer(Tree.Something)` method on the proper `Gen` part.
 
 ## Model Loader
 
-Most of the stuff is in com.redhat.ceylon.compiler.codegen.CeylonModelLoader. The trick here is to load compiled java/ceylon classes and to convert them to ceylon Model classes (com.redhat.ceylon.compiler.typechecker.model.Declaration). 
+Most of the stuff is in `com.redhat.ceylon.compiler.java.loader.CeylonModelLoader`. The trick here is to load compiled java/ceylon classes and to convert them to ceylon Model classes (`com.redhat.ceylon.compiler.typechecker.model.Declaration`). 
 
 Because classes contain references to other classes which may not have been translated yet, we do this process in two phases:
 
-- Declaration convertToDeclaration(ClassSymbol): creates a mostly-empty lazy Declaration for a given compiled class (see LazyValue, LazyClass, LazyInterface) which will be auto-completed lazily on demand when the typechecker needs the info.
-- complete() which completes the lazy Declarations by looking deep into the compiled classes to generate the complete Model (for instance looking at a class's methods, attributes, super type, interfaces…)
+- Declaration `convertToDeclaration(ClassSymbol)`: creates a mostly-empty lazy `Declaration` for a given compiled class (see `LazyValue`, `LazyClass`, `LazyInterface`, ...) which will be auto-completed lazily on demand when the typechecker needs the info.
+- `complete()` which completes the lazy `Declaration`s by looking deep into the compiled classes to generate the complete Model (for instance looking at a class's methods, attributes, super type, interfaces…)
 
 ## Tests
 

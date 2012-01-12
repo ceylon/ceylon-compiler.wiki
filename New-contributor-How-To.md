@@ -36,6 +36,32 @@
 1. Don't forget to keep your master branch up-to-date and push it to your fork: `$ git pull upstream master; git push`
 1. WHEN your work has been accepted upstream (and not before) you can delete you feature branch (locally and remotely): `$ git branch -d next-feature-name,$ git push origin :next-feature-name` 
 
+## Structuring your commits
+
+If your changes are anything more than trivial it's helpful to break them into a number of distinct commits. For instance adding tests in one commit and the changes which make them pass in another commit. If it's a big piece of work, there may be lots of commits each doing something specific.
+
+There's no strict format for commit messages as such, but we usually try to have a combination of:
+
+* file name if there's only one, or
+* group of files (model loader, gen)
+* issue number
+* description of fix, or
+* issue title
+
+A few of examples:
+
+```
+Issue #123: Add a test
+```
+
+```
+Issue #123: Refactor FooBar and make it implement Baz
+```
+
+```
+Fix #123: Support multiple/configurable module repos
+```
+
 # Ceylon compiler components
 
 These are the various major parts of the Ceylon compiler.
@@ -131,3 +157,4 @@ In the future we will need more tests:
 1. If there is already a visitor method for the tree node type that fails (see the tree dump), find its transform() method to fix it
 1. If not, add a visitor method for the failing tree node and a transform() method for it
 1. Run the test and repeat until fixed
+

@@ -48,7 +48,7 @@ There's no strict format for commit messages as such, but we usually try to have
 * description of fix, or
 * issue title
 
-A few of examples:
+A few examples:
 
 ```
 Issue #123: Add a test
